@@ -91,7 +91,7 @@ export function useDashboard(props: { findings: { value: Finding[] } }) {
 
   function rowClass(data: Finding): Record<string, boolean> {
     return {
-      "border-l-2 border-surface-600": true,
+      "border-l-2 border-line-default": true,
       "border-l-blue-500/50": data.metadata?.source === "request",
       "border-l-green-500/50": data.metadata?.source === "response",
       "border-l-amber-500/50": data.metadata?.source === "manual",

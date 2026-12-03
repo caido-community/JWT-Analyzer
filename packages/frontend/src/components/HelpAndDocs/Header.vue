@@ -6,6 +6,7 @@ import Card from "primevue/card";
   <Card
     class="h-fit"
     :pt="{
+      header: { class: 'border-b-0!' },
       body: { class: 'h-fit p-0 flex flex-col' },
       content: { class: 'h-fit flex flex-col' },
     }"
@@ -13,10 +14,10 @@ import Card from "primevue/card";
     <template #header>
       <div class="flex items-center justify-between">
         <div class="p-4">
-          <h2 class="text-lg font-semibold text-surface-200">
+          <h2 class="text-heading font-bold text-fg-default">
             Help & Documentation
           </h2>
-          <p class="text-sm text-surface-400">
+          <p class="text-caption text-fg-muted">
             Learn how to use the JWT Analyzer plugin effectively
           </p>
         </div>

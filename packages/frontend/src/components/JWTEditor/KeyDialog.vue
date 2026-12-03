@@ -3,13 +3,11 @@
     v-model:visible="showKeyDialog"
     :header="editingIndex === -1 ? 'Add Key' : 'Edit Key'"
     modal
-    class="w-[36rem]"
+    class="w-144"
     :pt="dialogPt"
   >
     <div class="flex flex-col gap-1">
-      <label class="text-xs text-surface-400 uppercase tracking-wide"
-        >Key ID *</label
-      >
+      <label class="text-caption text-fg-muted uppercase">Key ID *</label>
       <InputText
         v-model="keyForm.id"
         placeholder="e.g. my-hs256-key"
@@ -19,9 +17,7 @@
 
     <div class="flex gap-3">
       <div class="flex flex-col gap-1 flex-1">
-        <label class="text-xs text-surface-400 uppercase tracking-wide"
-          >Type</label
-        >
+        <label class="text-caption text-fg-muted uppercase">Type</label>
         <Select
           v-model="keyForm.type"
           :options="KEY_TYPE_OPTIONS"
@@ -32,9 +28,7 @@
         />
       </div>
       <div class="flex flex-col gap-1 flex-1">
-        <label class="text-xs text-surface-400 uppercase tracking-wide"
-          >Algorithm</label
-        >
+        <label class="text-caption text-fg-muted uppercase">Algorithm</label>
         <Select
           v-model="keyForm.algorithm"
           :options="algOptions"
@@ -48,9 +42,7 @@
     <!-- Symmetric: secret value -->
     <div v-if="keyForm.type === 'symmetric'" class="flex flex-col gap-1">
       <div class="flex justify-between items-center">
-        <label class="text-xs text-surface-400 uppercase tracking-wide"
-          >Secret</label
-        >
+        <label class="text-caption text-fg-muted uppercase">Secret</label>
         <div class="flex gap-1">
           <Button
             label="Generate"
@@ -72,7 +64,7 @@
         v-model="keyForm.value"
         :type="showKeyValue ? 'text' : 'password'"
         placeholder="Hex-encoded or plain-text secret"
-        class="w-full font-mono text-sm"
+        class="w-full font-mono text-caption"
       />
     </div>
 
@@ -90,20 +82,20 @@
       </div>
 
       <div class="flex flex-col gap-1">
-        <label class="text-xs text-surface-400 uppercase tracking-wide"
+        <label class="text-caption text-fg-muted uppercase"
           >Public Key (PEM)</label
         >
         <Textarea
           v-model="keyForm.publicKey"
           rows="4"
           placeholder="-----BEGIN PUBLIC KEY-----"
-          class="w-full font-mono text-xs"
+          class="w-full font-mono text-caption"
         />
       </div>
 
       <div class="flex flex-col gap-1">
         <div class="flex justify-between items-center">
-          <label class="text-xs text-surface-400 uppercase tracking-wide"
+          <label class="text-caption text-fg-muted uppercase"
             >Private Key (PEM)</label
           >
           <Button
@@ -118,7 +110,7 @@
             v-model="keyForm.privateKey"
             rows="4"
             placeholder="-----BEGIN PRIVATE KEY-----"
-            class="w-full font-mono text-xs transition-all"
+            class="w-full font-mono text-caption transition-all"
             :style="
               !showPrivateKey ? { filter: 'blur(3px)', userSelect: 'none' } : {}
             "
@@ -129,7 +121,7 @@
             @click="showPrivateKey = true"
           >
             <span
-              class="text-xs text-surface-400 bg-surface-900/80 px-2 py-1 rounded"
+              class="text-caption text-fg-muted bg-surface-subtle px-2 py-1 rounded"
               >Click eye to reveal</span
             >
           </div>

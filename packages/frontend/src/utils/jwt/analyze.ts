@@ -2,6 +2,8 @@ import type { JWTHeader, JWTPayload, JWTRisk } from "jwt-analyzer-shared";
 
 type Severity = JWTRisk["severity"];
 
+export type JWTAnalysis = { risks: JWTRisk[]; suggestions: string[] };
+
 function risk(
   type: string,
   severity: Severity,
@@ -14,7 +16,7 @@ function risk(
 export function analyzeJWTSecurity(
   header: JWTHeader,
   payload: JWTPayload,
-): { risks: JWTRisk[]; suggestions: string[] } {
+): JWTAnalysis {
   const risks: JWTRisk[] = [];
   const suggestions: string[] = [];
   const now = Math.floor(Date.now() / 1000);

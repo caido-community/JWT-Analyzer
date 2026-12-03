@@ -4,14 +4,15 @@
     <Card
       class="h-fit"
       :pt="{
+        header: { class: 'border-b-0!' },
         body: { class: 'h-fit p-0' },
         content: { class: 'h-fit flex flex-col' },
       }"
     >
       <template #content>
         <div class="p-4">
-          <h2 class="text-lg font-semibold">Token Details</h2>
-          <p class="text-sm text-surface-300">
+          <h2 class="text-heading font-bold">Token Details</h2>
+          <p class="text-caption text-fg-default">
             Header, payload and security analysis for selected tokens.
           </p>
         </div>
@@ -23,6 +24,7 @@
       v-if="tokenTabs.length > 0"
       class="h-fit"
       :pt="{
+        header: { class: 'border-b-0!' },
         body: { class: 'h-fit p-0' },
         content: { class: 'h-fit flex flex-col' },
       }"
@@ -48,11 +50,11 @@
       <!-- Empty state -->
       <div
         v-if="tokenTabs.length === 0"
-        class="h-full flex flex-col items-center justify-center gap-3 text-surface-400"
+        class="h-full flex flex-col items-center justify-center gap-3 text-fg-muted"
       >
-        <i class="fas fa-fingerprint text-5xl text-surface-600"></i>
-        <p class="font-medium text-surface-300">No token selected</p>
-        <p class="text-sm text-center max-w-sm">
+        <i class="fas fa-fingerprint icon-message text-fg-subtle"></i>
+        <p class="font-medium text-fg-default">No token selected</p>
+        <p class="text-caption text-center max-w-sm">
           From the Dashboard or Decoder, click "View Details" on any JWT to open
           it here. Up to 10 tabs stay open at once.
         </p>
@@ -62,6 +64,7 @@
         v-else-if="activeTab !== undefined"
         class="h-full"
         :pt="{
+          header: { class: 'border-b-0!' },
           root: { style: 'display: flex; flex-direction: column;' },
           body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
           content: { class: 'flex-1 flex flex-col overflow-auto min-h-0' },
@@ -69,13 +72,13 @@
       >
         <template #header>
           <div
-            class="p-4 flex justify-between items-center border-b border-surface-700"
+            class="p-4 flex justify-between items-center border-b border-line-subtle"
           >
             <div class="flex flex-col gap-0.5 min-w-0">
-              <h3 class="text-base font-semibold font-mono truncate max-w-lg">
+              <h3 class="text-body font-bold font-mono truncate max-w-lg">
                 {{ activeTab.label ?? tabLabel(activeTab) }}
               </h3>
-              <p class="text-xs text-surface-400 font-mono truncate max-w-lg">
+              <p class="text-caption text-fg-muted font-mono truncate max-w-lg">
                 {{ activeTab.token.substring(0, 60) }}…
               </p>
             </div>
@@ -94,7 +97,7 @@
                 label="Send to JWT Editor"
                 icon="fas fa-pencil"
                 size="small"
-                severity="secondary"
+                severity="contrast"
                 @click="handleSendToEditor"
               />
               <SplitButton

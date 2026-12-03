@@ -3,6 +3,7 @@
     <Card
       class="h-fit"
       :pt="{
+        header: { class: 'border-b-0!' },
         body: { class: 'h-fit p-0' },
         content: { class: 'h-fit flex flex-col' },
       }"
@@ -10,8 +11,8 @@
       <template #content>
         <div class="p-4 flex justify-between items-center gap-4 flex-wrap">
           <div class="flex flex-col gap-0.5">
-            <h2 class="text-lg font-semibold">JWT Decoder</h2>
-            <p class="text-sm text-surface-300">
+            <h2 class="text-heading font-bold">JWT Decoder</h2>
+            <p class="text-caption text-fg-default">
               Decode and analyze JWT tokens inline.
             </p>
           </div>
@@ -20,13 +21,13 @@
               <InputText
                 v-model="manualToken"
                 placeholder="Paste a JWT token (e.g. eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...)"
-                class="w-full font-mono text-sm"
-                :class="{ '!border-red-500': manualToken && !isValidToken }"
+                class="w-full font-mono text-caption"
+                :class="{ '!border-line-danger': manualToken && !isValidToken }"
                 @keydown.enter="decodeManualToken"
               />
               <i
                 v-if="manualToken"
-                class="fas fa-times absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 text-xs cursor-pointer hover:text-surface-200"
+                class="fas fa-times absolute right-3 top-1/2 -translate-y-1/2 text-fg-muted text-caption cursor-pointer hover:text-fg-default"
                 @click="manualToken = ''"
               />
             </div>
@@ -46,6 +47,7 @@
       v-if="decodedTokens.length > 0"
       class="h-fit"
       :pt="{
+        header: { class: 'border-b-0!' },
         body: { class: 'h-fit p-0' },
         content: { class: 'h-fit flex flex-col' },
       }"
@@ -77,6 +79,7 @@
       <Card
         class="h-full"
         :pt="{
+          header: { class: 'border-b-0!' },
           root: { style: 'display: flex; flex-direction: column;' },
           body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
           content: { class: 'flex-1 flex flex-col overflow-auto min-h-0' },
@@ -84,13 +87,13 @@
       >
         <template #header>
           <div
-            class="p-4 flex justify-between items-center border-b border-surface-700"
+            class="p-4 flex justify-between items-center border-b border-line-subtle"
           >
             <div class="flex flex-col gap-0.5">
-              <h3 class="text-base font-semibold font-mono truncate max-w-lg">
+              <h3 class="text-body font-bold font-mono truncate max-w-lg">
                 {{ activeToken.customName ?? getTabTitle(activeToken) }}
               </h3>
-              <p class="text-xs text-surface-400 font-mono truncate max-w-lg">
+              <p class="text-caption text-fg-muted font-mono truncate max-w-lg">
                 {{ activeToken.token.substring(0, 60) }}…
               </p>
             </div>
@@ -107,7 +110,7 @@
                 label="Send to Editor"
                 icon="fas fa-pencil"
                 size="small"
-                severity="secondary"
+                severity="contrast"
                 outlined
                 @click="onSendToEditor(activeToken)"
               />
@@ -121,8 +124,8 @@
               <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-2">
-                    <i class="fas fa-code text-surface-400"></i>
-                    <span class="text-sm font-medium text-surface-200"
+                    <i class="fas fa-code text-fg-muted"></i>
+                    <span class="text-caption font-medium text-fg-default"
                       >Header</span
                     >
                   </div>
@@ -145,8 +148,8 @@
               <div class="flex flex-col gap-2">
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-2">
-                    <i class="fas fa-tag text-surface-400"></i>
-                    <span class="text-sm font-medium text-surface-200"
+                    <i class="fas fa-tag text-fg-muted"></i>
+                    <span class="text-caption font-medium text-fg-default"
                       >Payload</span
                     >
                   </div>
@@ -170,13 +173,13 @@
 
             <div class="flex flex-col gap-3">
               <div class="flex items-center gap-2">
-                <i class="fas fa-shield-halved text-surface-400"></i>
-                <span class="text-sm font-medium text-surface-200"
+                <i class="fas fa-shield-halved text-fg-muted"></i>
+                <span class="text-caption font-medium text-fg-default"
                   >Security Analysis</span
                 >
                 <span
                   v-if="activeToken.analysis?.risks?.length"
-                  class="text-xs px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 border border-red-500/30 font-mono"
+                  class="text-caption px-1.5 py-0.5 rounded bg-surface-danger text-fg-danger border border-line-danger font-mono"
                 >
                   {{ activeToken.analysis.risks.length }} risk{{
                     activeToken.analysis.risks.length !== 1 ? "s" : ""
@@ -184,7 +187,7 @@
                 </span>
                 <span
                   v-else
-                  class="text-xs px-1.5 py-0.5 rounded bg-green-500/20 text-green-400 border border-green-500/30"
+                  class="text-caption px-1.5 py-0.5 rounded bg-surface-success text-fg-success border border-line-success"
                 >
                   clean
                 </span>
@@ -192,30 +195,30 @@
 
               <div
                 v-if="activeToken.analysis?.risks?.length"
-                class="flex flex-col gap-2"
+                class="flex flex-col gap-1.5"
               >
                 <div
                   v-for="(risk, i) in activeToken.analysis.risks"
                   :key="i"
-                  class="flex items-start gap-3 p-3 rounded border"
+                  class="flex items-center gap-3 px-3 py-1.5 rounded border"
                   :class="riskRowClass(risk.severity)"
                 >
                   <span
-                    class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium capitalize font-mono"
+                    class="shrink-0 px-1.5 py-0.5 rounded text-caption font-medium capitalize font-mono"
                     :class="severityBadgeClass(risk.severity)"
                   >
                     {{ risk.severity }}
                   </span>
-                  <span class="text-sm text-surface-200">{{
+                  <span class="text-caption text-fg-default">{{
                     risk.description
                   }}</span>
                 </div>
               </div>
               <div
                 v-else
-                class="text-sm text-surface-400 flex items-center gap-2"
+                class="text-caption text-fg-muted flex items-center gap-2"
               >
-                <i class="fas fa-circle-check text-green-500"></i>
+                <i class="fas fa-circle-check text-fg-success"></i>
                 No security risks detected.
               </div>
 
@@ -223,15 +226,14 @@
                 v-if="activeToken.analysis?.suggestions?.length"
                 class="flex flex-col gap-1"
               >
-                <span
-                  class="text-xs font-medium text-surface-400 uppercase tracking-wide"
+                <span class="text-caption font-medium text-fg-muted uppercase"
                   >Suggestions</span
                 >
                 <ul class="list-disc list-inside space-y-1">
                   <li
                     v-for="(s, i) in activeToken.analysis.suggestions"
                     :key="i"
-                    class="text-sm text-surface-300"
+                    class="text-caption text-fg-default"
                   >
                     {{ s }}
                   </li>
@@ -245,14 +247,14 @@
 
     <div
       v-if="decodedTokens.length === 0"
-      class="flex-1 flex flex-col items-center justify-center gap-3 text-surface-400"
+      class="flex-1 flex flex-col items-center justify-center gap-3 text-fg-muted"
     >
-      <i class="fas fa-lock-open text-5xl"></i>
+      <i class="fas fa-lock-open icon-message"></i>
       <div class="text-center">
-        <p class="font-medium text-surface-300">
+        <p class="font-medium text-fg-default">
           Paste a JWT token above to decode it
         </p>
-        <p class="text-sm mt-1">
+        <p class="text-caption mt-1">
           The header, payload and security analysis will appear here.
         </p>
       </div>
@@ -335,30 +337,30 @@ function copyJson(obj: unknown, label: string): void {
 function riskRowClass(severity: string): string {
   switch (severity) {
     case "critical":
-      return "border-red-500/30 bg-red-500/10";
+      return "border-line-danger bg-surface-danger";
     case "high":
-      return "border-orange-500/30 bg-orange-500/10";
+      return "border-line-warn bg-surface-warn";
     case "medium":
-      return "border-yellow-500/30 bg-yellow-500/10";
+      return "border-category-amber-line bg-category-amber-fill";
     case "low":
-      return "border-blue-500/30 bg-blue-500/10";
+      return "border-line-info bg-surface-info";
     default:
-      return "border-surface-700 bg-surface-800";
+      return "border-line-subtle bg-surface-raised";
   }
 }
 
 function severityBadgeClass(severity: string): string {
   switch (severity) {
     case "critical":
-      return "bg-red-500/20 text-red-400 border border-red-500/30";
+      return "bg-surface-danger text-fg-danger border border-line-danger";
     case "high":
-      return "bg-orange-500/20 text-orange-400 border border-orange-500/30";
+      return "bg-surface-warn text-fg-warn border border-line-warn";
     case "medium":
-      return "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30";
+      return "bg-category-amber-fill text-category-amber-fg border border-category-amber-line";
     case "low":
-      return "bg-blue-500/20 text-blue-400 border border-blue-500/30";
+      return "bg-surface-info text-fg-info border border-line-info";
     default:
-      return "bg-surface-700 text-surface-400";
+      return "bg-surface-subtle text-fg-muted";
   }
 }
 </script>

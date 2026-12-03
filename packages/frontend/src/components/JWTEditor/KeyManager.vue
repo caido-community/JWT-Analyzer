@@ -2,6 +2,7 @@
   <Card
     class="h-full"
     :pt="{
+      header: { class: 'border-b-0!' },
       root: { style: 'display:flex;flex-direction:column;' },
       body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
       content: { class: 'flex-1 flex flex-col min-h-0 overflow-auto' },
@@ -9,11 +10,11 @@
   >
     <template #header>
       <div
-        class="p-4 border-b border-surface-700 flex justify-between items-center"
+        class="p-4 border-b border-line-subtle flex justify-between items-center"
       >
         <div class="flex flex-col gap-0.5">
-          <h3 class="text-sm font-semibold text-surface-100">Key Manager</h3>
-          <p class="text-xs text-surface-400">
+          <h3 class="text-caption font-bold text-fg-strong">Key Manager</h3>
+          <p class="text-caption text-fg-muted">
             Saved signing/verification keys
           </p>
         </div>
@@ -30,29 +31,29 @@
       <!-- Empty state -->
       <div
         v-if="keys.length === 0"
-        class="flex-1 flex flex-col items-center justify-center gap-2 p-6 text-center text-surface-500"
+        class="flex-1 flex flex-col items-center justify-center gap-2 p-6 text-center text-fg-subtle"
       >
-        <i class="fas fa-key text-3xl"></i>
-        <p class="text-sm">No keys saved yet.</p>
-        <p class="text-xs">
-          Click <strong class="text-surface-400">Add Key</strong> to create one.
+        <i class="fas fa-key icon-message"></i>
+        <p class="text-caption">No keys saved yet.</p>
+        <p class="text-caption">
+          Click <strong class="text-fg-muted">Add Key</strong> to create one.
         </p>
       </div>
 
       <!-- Key list -->
-      <div v-else class="flex flex-col divide-y divide-surface-800">
+      <div v-else class="flex flex-col divide-y divide-line-subtle">
         <div
           v-for="(key, index) in keys"
           :key="key.id"
-          class="flex items-center gap-3 p-3 hover:bg-surface-800/40 transition-colors"
+          class="flex items-center gap-3 p-3 hover:bg-surface-hover transition-colors"
         >
           <!-- Icon -->
           <div class="shrink-0">
             <i
-              class="fas text-sm"
+              class="fas text-caption"
               :class="{
-                'fa-key text-secondary-400': key.type === 'symmetric',
-                'fa-lock text-info-400': key.type !== 'symmetric',
+                'fa-key text-fg-secondary': key.type === 'symmetric',
+                'fa-lock text-fg-info': key.type !== 'symmetric',
               }"
             ></i>
           </div>
@@ -61,16 +62,16 @@
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2">
               <span
-                class="text-sm font-mono font-medium text-surface-100 truncate"
+                class="text-caption font-mono font-medium text-fg-strong truncate"
                 >{{ key.id }}</span
               >
               <span
-                class="shrink-0 text-[10px] px-1.5 py-0.5 rounded font-mono border"
+                class="shrink-0 text-caption px-1.5 py-0.5 rounded font-mono border"
                 :class="algBadgeClass(key.algorithm)"
                 >{{ key.algorithm }}</span
               >
             </div>
-            <p class="text-xs text-surface-500 mt-0.5">
+            <p class="text-caption text-fg-subtle mt-0.5">
               {{
                 key.type === "symmetric"
                   ? "Symmetric (HMAC)"
@@ -114,11 +115,11 @@ const { keys, openNewKeyDialog, editKey, deleteKey } = useKeyManager();
 
 function algBadgeClass(alg: string): string {
   if (alg.startsWith("HS"))
-    return "bg-secondary-500/20 text-secondary-300 border-secondary-500/30";
+    return "bg-fill-secondary/20 text-fg-secondary border-line-secondary/30";
   if (alg.startsWith("RS") || alg.startsWith("PS"))
-    return "bg-info-500/20 text-info-300 border-info-500/30";
+    return "bg-surface-info text-fg-info border-line-info";
   if (alg.startsWith("ES"))
-    return "bg-success-500/20 text-success-300 border-success-500/30";
-  return "bg-surface-700 text-surface-400 border-surface-600";
+    return "bg-surface-success text-fg-success border-line-success";
+  return "bg-surface-subtle text-fg-muted border-line-default";
 }
 </script>

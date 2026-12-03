@@ -2,6 +2,7 @@
   <Card
     class="h-full"
     :pt="{
+      header: { class: 'border-b-0!' },
       root: { style: 'display:flex;flex-direction:column;' },
       body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
       content: { class: 'flex-1 flex flex-col min-h-0 overflow-auto' },
@@ -9,46 +10,47 @@
   >
     <template #header>
       <div
-        class="px-4 py-3 border-b border-surface-700 flex items-center justify-between"
+        class="px-4 py-3 border-b border-line-subtle flex items-center justify-between"
       >
         <div class="flex flex-col gap-0.5">
-          <h3 class="text-sm font-semibold text-surface-100">Quick Attacks</h3>
-          <p class="text-xs text-surface-400">Click to open attack panel</p>
+          <h3 class="text-caption font-bold text-fg-strong">Quick Attacks</h3>
+          <p class="text-caption text-fg-muted">Click to open attack panel</p>
         </div>
-        <i class="fas fa-bug text-danger-400 text-sm"></i>
+        <i class="fas fa-bug text-fg-danger text-caption"></i>
       </div>
     </template>
 
     <template #content>
       <div
         v-if="!hasDecodedToken"
-        class="flex-1 flex flex-col items-center justify-center gap-2 p-4 text-center text-surface-500"
+        class="flex-1 flex flex-col items-center justify-center gap-2 p-4 text-center text-fg-subtle"
       >
-        <i class="fas fa-lock text-xl"></i>
-        <p class="text-xs">Decode a token first to enable attacks</p>
+        <i class="fas fa-lock text-title"></i>
+        <p class="text-caption">Decode a token first to enable attacks</p>
       </div>
 
       <div v-else class="flex flex-col gap-1 p-2">
         <button
           v-for="attack in QUICK_ATTACKS"
           :key="attack.value"
-          class="flex items-center gap-2.5 px-3 py-2 rounded text-left transition-colors bg-surface-700 hover:bg-surface-600 active:bg-surface-800 border border-surface-600/50"
+          class="flex items-center gap-2.5 px-3 py-2 rounded text-left transition-colors bg-surface-subtle hover:bg-surface-hover active:bg-surface-selected border border-line-subtle"
           @click="triggerAttack(attack.value)"
         >
           <i
-            class="fas text-xs text-surface-300 shrink-0"
+            class="fas text-caption text-fg-default shrink-0"
             :class="attack.icon"
           ></i>
           <div class="flex-1 min-w-0">
-            <span class="text-xs font-medium text-surface-100 block truncate">{{
-              attack.label
-            }}</span>
-            <span class="text-[10px] text-surface-400 block truncate">{{
+            <span
+              class="text-caption font-medium text-fg-strong block truncate"
+              >{{ attack.label }}</span
+            >
+            <span class="text-caption text-fg-muted block truncate">{{
               attack.description
             }}</span>
           </div>
           <i
-            class="fas fa-chevron-right text-[9px] text-surface-500 shrink-0"
+            class="fas fa-chevron-right text-caption text-fg-subtle shrink-0"
           ></i>
         </button>
       </div>

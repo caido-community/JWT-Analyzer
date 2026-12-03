@@ -8,15 +8,15 @@
     }"
   >
     <template v-if="tab" #header>
-      <div class="p-4 border-b border-surface-700 flex flex-col gap-3">
+      <div class="p-4 border-b border-line-subtle flex flex-col gap-3">
         <!-- Tab name -->
         <div class="flex flex-col gap-0.5 min-w-0">
-          <h3 class="text-sm font-semibold font-mono truncate max-w-md">
+          <h3 class="text-caption font-bold font-mono truncate max-w-md">
             {{ tab.name }}
           </h3>
           <p
             v-if="tab.decodedToken"
-            class="text-xs text-surface-400 font-mono truncate max-w-md"
+            class="text-caption text-fg-muted font-mono truncate max-w-md"
           >
             {{ tab.token.substring(0, 55) }}…
           </p>
@@ -42,7 +42,7 @@
             />
             <span
               v-if="tab.signatureStale"
-              class="text-xs text-amber-400 flex items-center gap-1"
+              class="text-caption text-category-amber-fg flex items-center gap-1"
               title="Header or payload was edited; re-sign to produce a valid token"
             >
               <i class="fas fa-exclamation-triangle" />
@@ -65,7 +65,7 @@
               option-label="label"
               option-value="value"
               size="small"
-              class="min-w-[180px] text-xs"
+              class="min-w-45 text-caption"
             />
             <Button
               label="Validate"
@@ -86,8 +86,7 @@
         <!-- JWT raw input -->
         <div class="flex flex-col gap-1.5">
           <div class="flex items-center justify-between">
-            <label
-              class="text-xs text-surface-400 uppercase tracking-wide font-mono"
+            <label class="text-caption text-fg-muted uppercase font-mono"
               >Raw JWT Token</label
             >
             <Button
@@ -104,8 +103,7 @@
             v-model="tab.token"
             rows="4"
             placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…"
-            class="w-full font-mono text-xs"
-            style="resize: vertical; min-height: 80px"
+            class="w-full font-mono text-caption resize-y min-h-20"
             @input="onTokenInput"
           />
         </div>
@@ -117,13 +115,13 @@
             <div class="flex flex-col gap-1.5">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-1.5">
-                  <i class="fas fa-code text-surface-400 text-xs"></i>
-                  <span class="text-xs font-medium text-surface-200"
+                  <i class="fas fa-code text-fg-muted text-caption"></i>
+                  <span class="text-caption font-medium text-fg-default"
                     >Header</span
                   >
                   <span
                     v-if="tab.headerJsonError !== ''"
-                    class="text-[10px] px-1.5 rounded bg-danger-500/20 text-danger-400 border border-danger-500/30"
+                    class="text-caption px-1.5 rounded bg-surface-danger text-fg-danger border border-line-danger"
                     >{{ tab.headerJsonError }}</span
                   >
                 </div>
@@ -149,13 +147,13 @@
             <div class="flex flex-col gap-1.5">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-1.5">
-                  <i class="fas fa-tag text-surface-400 text-xs"></i>
-                  <span class="text-xs font-medium text-surface-200"
+                  <i class="fas fa-tag text-fg-muted text-caption"></i>
+                  <span class="text-caption font-medium text-fg-default"
                     >Payload</span
                   >
                   <span
                     v-if="tab.payloadJsonError !== ''"
-                    class="text-[10px] px-1.5 rounded bg-danger-500/20 text-danger-400 border border-danger-500/30"
+                    class="text-caption px-1.5 rounded bg-surface-danger text-fg-danger border border-line-danger"
                     >{{ tab.payloadJsonError }}</span
                   >
                 </div>
@@ -194,12 +192,12 @@
         <!-- Empty state -->
         <div
           v-else
-          class="flex-1 flex flex-col items-center justify-center gap-2 py-12 text-surface-500"
+          class="flex-1 flex flex-col items-center justify-center gap-2 py-12 text-fg-subtle"
         >
-          <i class="fas fa-pencil-ruler text-3xl"></i>
-          <p class="text-sm">
+          <i class="fas fa-pencil-ruler icon-message"></i>
+          <p class="text-caption">
             Paste a JWT token above and click
-            <strong class="text-surface-400">Decode</strong>
+            <strong class="text-fg-muted">Decode</strong>
           </p>
         </div>
       </div>
@@ -207,10 +205,10 @@
       <!-- No active tab -->
       <div
         v-else
-        class="flex-1 flex flex-col items-center justify-center gap-2 text-surface-500"
+        class="flex-1 flex flex-col items-center justify-center gap-2 text-fg-subtle"
       >
-        <i class="fas fa-code text-3xl"></i>
-        <p class="text-sm">Create a new token tab to get started</p>
+        <i class="fas fa-code icon-message"></i>
+        <p class="text-caption">Create a new token tab to get started</p>
       </div>
     </template>
   </Card>

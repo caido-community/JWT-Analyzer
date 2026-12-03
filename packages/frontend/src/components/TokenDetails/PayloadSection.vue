@@ -1,12 +1,12 @@
 <template>
   <div class="flex flex-col gap-4">
-    <h2 class="text-lg font-semibold text-surface-200">Header & Payload</h2>
+    <h2 class="text-heading font-bold text-fg-default">Header & Payload</h2>
     <div class="grid grid-cols-2 gap-4">
       <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <i class="fas fa-code text-surface-400"></i>
-            <span class="text-sm font-medium text-surface-200">Header</span>
+            <i class="fas fa-code text-fg-muted"></i>
+            <span class="text-caption font-medium text-fg-default">Header</span>
           </div>
           <Button
             icon="fas fa-copy"
@@ -27,8 +27,10 @@
       <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <i class="fas fa-tag text-surface-400"></i>
-            <span class="text-sm font-medium text-surface-200">Payload</span>
+            <i class="fas fa-tag text-fg-muted"></i>
+            <span class="text-caption font-medium text-fg-default"
+              >Payload</span
+            >
           </div>
           <Button
             icon="fas fa-copy"
@@ -57,7 +59,7 @@ import JsonEditor from "@/components/Common/JsonEditor.vue";
 import type { TokenDetailsData } from "@/composables/useTokenDetailsState";
 import { useSDK } from "@/plugins/sdk";
 
-defineProps<{
+const { data } = defineProps<{
   data: TokenDetailsData;
 }>();
 

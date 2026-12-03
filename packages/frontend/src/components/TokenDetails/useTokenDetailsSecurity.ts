@@ -14,7 +14,7 @@ export function getOverallSeverity(data: TokenDetailsData): Severity {
   if (data.risks.length === 0) return "info";
   let worst: Severity = "info";
   for (const r of data.risks) {
-    const s = r.severity as Severity;
+    const s = r.severity;
     if (!SEVERITY_ORDER.includes(s)) continue;
 
     if (SEVERITY_ORDER.indexOf(s) < SEVERITY_ORDER.indexOf(worst)) worst = s;
@@ -51,26 +51,24 @@ export function getSecuritySummary(data: TokenDetailsData): string {
 export function getSeverityClass(severity: string): string {
   switch (severity) {
     case "critical":
-      return "bg-red-200 text-red-900 dark:bg-red-700/40 dark:text-red-100 font-medium";
+      return "bg-surface-danger text-fg-danger font-medium";
     case "high":
-      return "bg-orange-200 text-orange-900 dark:bg-orange-700/40 dark:text-orange-100 font-medium";
+      return "bg-surface-warn text-fg-warn font-medium";
     case "medium":
-      return "bg-yellow-200 text-yellow-900 dark:bg-yellow-700/40 dark:text-yellow-100 font-medium";
+      return "bg-category-amber-fill text-category-amber-fg font-medium";
     case "low":
-      return "bg-blue-200 text-blue-900 dark:bg-blue-700/40 dark:text-blue-100 font-medium";
+      return "bg-surface-info text-fg-info font-medium";
     case "info":
-      return "bg-indigo-200 text-indigo-900 dark:bg-indigo-700/40 dark:text-indigo-100 font-medium";
+      return "bg-surface-subtle text-fg-default font-medium";
     default:
-      return "bg-surface-200 text-surface-900 dark:bg-surface-700 dark:text-surface-100 font-medium";
+      return "bg-surface-subtle text-fg-default font-medium";
   }
 }
 
 export function getExpirationStatusClass(data: TokenDetailsData): string {
-  if (data.expStatus === "valid")
-    return "text-success-500 dark:text-success-400";
-  if (data.expStatus === "expired")
-    return "text-danger-500 dark:text-danger-400";
-  return "text-surface-500 dark:text-surface-400";
+  if (data.expStatus === "valid") return "text-fg-success";
+  if (data.expStatus === "expired") return "text-fg-danger";
+  return "text-fg-muted";
 }
 
 function isLongExpiration(exp: number | undefined): boolean {
@@ -92,13 +90,13 @@ export function getSecurityConsiderations(
   if (alg === "none") {
     out.push({
       text: "Using 'none' algorithm is extremely dangerous and bypasses signature verification",
-      class: "text-red-600 dark:text-red-400",
+      class: "text-fg-danger",
     });
   }
   if (["HS256", "HS384", "HS512"].includes(alg)) {
     out.push({
       text: "Symmetric algorithm requires careful key management",
-      class: "text-orange-600 dark:text-orange-400",
+      class: "text-fg-warn",
     });
   }
   const header = data.header as Record<string, unknown> | undefined;
@@ -108,24 +106,24 @@ export function getSecurityConsiderations(
   ) {
     out.push({
       text: "JWK/JKU parameters present - possible signature bypass risk",
-      class: "text-red-600 dark:text-red-400",
+      class: "text-fg-danger",
     });
   }
   if (data.payload?.exp === undefined) {
     out.push({
       text: "No expiration time - token remains valid indefinitely",
-      class: "text-orange-600 dark:text-orange-400",
+      class: "text-fg-warn",
     });
   } else if (isLongExpiration(data.payload.exp)) {
     out.push({
       text: "Long expiration time increases risk if compromised",
-      class: "text-yellow-600 dark:text-yellow-400",
+      class: "text-category-amber-fg",
     });
   }
   if (alg === "RS256") {
     out.push({
       text: "Check for algorithm confusion vulnerabilities (RS256 to HS256)",
-      class: "text-yellow-600 dark:text-yellow-400",
+      class: "text-category-amber-fg",
     });
   }
   const hasPriv = payloadKeys.some(
@@ -137,7 +135,7 @@ export function getSecurityConsiderations(
   if (hasPriv) {
     out.push({
       text: "Token contains privileged access claims",
-      class: "text-orange-600 dark:text-orange-400",
+      class: "text-fg-warn",
     });
   }
   return out;

@@ -11,8 +11,8 @@
       <template #content>
         <div class="p-4 flex justify-between items-center gap-4">
           <div class="flex flex-col gap-0.5">
-            <h2 class="text-lg font-semibold">JWT Editor</h2>
-            <p class="text-sm text-surface-300">
+            <h2 class="text-heading font-bold">JWT Editor</h2>
+            <p class="text-caption text-fg-default">
               Decode, edit, sign, and attack JWT tokens with cryptographic
               precision.
             </p>
@@ -65,11 +65,11 @@
 
       <!-- Horizontal drag gutter -->
       <div
-        class="w-1.5 shrink-0 flex items-center justify-center cursor-col-resize hover:bg-primary-500/30 transition-colors group mx-0.5"
+        class="w-1.5 shrink-0 flex items-center justify-center cursor-col-resize hover:bg-fill-primary/30 transition-colors group mx-0.5"
         @mousedown="startHorizontalResize"
       >
         <div
-          class="w-0.5 h-8 rounded-full bg-surface-600 group-hover:bg-primary-400 transition-colors"
+          class="w-0.5 h-8 rounded-full bg-fill-neutral group-hover:bg-fill-primary transition-colors"
         />
       </div>
 
@@ -89,11 +89,11 @@
 
         <!-- Vertical drag gutter -->
         <div
-          class="h-1.5 shrink-0 flex items-center justify-center cursor-row-resize hover:bg-primary-500/30 transition-colors group my-0.5"
+          class="h-1.5 shrink-0 flex items-center justify-center cursor-row-resize hover:bg-fill-primary/30 transition-colors group my-0.5"
           @mousedown="startVerticalResize"
         >
           <div
-            class="h-0.5 w-8 rounded-full bg-surface-600 group-hover:bg-primary-400 transition-colors"
+            class="h-0.5 w-8 rounded-full bg-fill-neutral group-hover:bg-fill-primary transition-colors"
           />
         </div>
 

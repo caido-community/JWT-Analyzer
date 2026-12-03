@@ -115,7 +115,7 @@ export function useValidation(keys: Ref<JWTKey[]>) {
       return;
     }
 
-    const key = keys.value[validationKeyIndex.value] as JWTKey | undefined;
+    const key = keys.value[validationKeyIndex.value];
     if (!key) {
       sdk.window.showToast("Selected key not found", { variant: "error" });
       return;
