@@ -3,17 +3,15 @@
     v-model:visible="showAttackDialog"
     header="Attack Panel"
     modal
-    class="w-[40rem]"
+    class="w-160"
     :pt="dialogPt"
   >
     <!-- Warning banner -->
     <div
-      class="flex items-start gap-3 p-3 rounded border border-danger-500/30 bg-danger-500/10"
+      class="flex items-start gap-3 p-3 rounded border border-line-danger bg-surface-danger"
     >
-      <i
-        class="fas fa-triangle-exclamation text-danger-400 mt-0.5 shrink-0"
-      ></i>
-      <p class="text-sm text-surface-300">
+      <i class="fas fa-triangle-exclamation text-fg-danger mt-0.5 shrink-0"></i>
+      <p class="text-caption text-fg-default">
         These attacks manipulate the JWT in ways that may bypass insecure
         verification. Use only against systems you are authorized to test.
       </p>
@@ -21,9 +19,7 @@
 
     <!-- Attack type -->
     <div class="flex flex-col gap-1">
-      <label class="text-xs text-surface-400 uppercase tracking-wide"
-        >Attack Type</label
-      >
+      <label class="text-caption text-fg-muted uppercase">Attack Type</label>
       <Select
         v-model="selectedAttack"
         :options="ATTACK_OPTIONS"
@@ -35,10 +31,10 @@
 
     <!-- Descriptions -->
     <div
-      class="text-sm text-surface-300 p-3 rounded bg-surface-800 border border-surface-700"
+      class="text-caption text-fg-default p-3 rounded bg-surface-raised border border-line-subtle"
     >
       <template v-if="selectedAttack === 'none'">
-        Sets <code class="text-secondary-300">alg: "none"</code> and removes the
+        Sets <code class="text-fg-secondary">alg: "none"</code> and removes the
         signature. Exploits servers that accept unsigned tokens.
       </template>
       <template v-else-if="selectedAttack === 'hmac-confusion'">
@@ -55,7 +51,7 @@
       </template>
       <template v-else-if="selectedAttack === 'embedded-jwk'">
         Embeds a crafted JWK in the header. Exploits servers that trust the
-        <code class="text-secondary-300">jwk</code> header parameter.
+        <code class="text-fg-secondary">jwk</code> header parameter.
       </template>
       <template v-else-if="selectedAttack === 'weak-hmac'">
         Signs the token with a weak/common secret. Useful for testing weak
@@ -71,14 +67,14 @@
 
     <!-- HMAC confusion: optional public key -->
     <div v-if="selectedAttack === 'hmac-confusion'" class="flex flex-col gap-1">
-      <label class="text-xs text-surface-400 uppercase tracking-wide">
+      <label class="text-caption text-fg-muted uppercase">
         Public Key (PEM) - optional, for re-signing
       </label>
       <Textarea
         v-model="publicKeyForHmac"
         rows="5"
         placeholder="-----BEGIN PUBLIC KEY-----&#10;...&#10;-----END PUBLIC KEY-----"
-        class="w-full font-mono text-xs"
+        class="w-full font-mono text-caption"
       />
     </div>
 
@@ -88,15 +84,15 @@
       class="flex items-center gap-2"
     >
       <Checkbox v-model="embedJwkWithKid" binary />
-      <label class="text-sm text-surface-300"
-        >Include <code class="text-secondary-300">kid</code> in header</label
+      <label class="text-caption text-fg-default"
+        >Include <code class="text-fg-secondary">kid</code> in header</label
       >
     </div>
 
     <!-- Weak HMAC: secret selection -->
     <div v-if="selectedAttack === 'weak-hmac'" class="flex flex-col gap-3">
       <div class="flex flex-col gap-1">
-        <label class="text-xs text-surface-400 uppercase tracking-wide"
+        <label class="text-caption text-fg-muted uppercase"
           >Select Weak Secret</label
         >
         <Select
@@ -132,18 +128,18 @@
             (w) => !DEFAULT_WEAK_SECRETS.includes(w),
           )"
           :key="s"
-          class="px-2 py-0.5 rounded text-xs bg-surface-700 text-surface-300 border border-surface-600 flex items-center gap-1 cursor-pointer hover:border-danger-500/50"
+          class="px-2 py-0.5 rounded text-caption bg-surface-subtle text-fg-default border border-line-default flex items-center gap-1 cursor-pointer hover:border-line-danger"
           @click="removeCustomSecret(s)"
         >
           {{ s || '""' }}
-          <i class="fas fa-times text-[9px] text-surface-500"></i>
+          <i class="fas fa-times text-caption text-fg-subtle"></i>
         </span>
       </div>
     </div>
 
     <!-- Algorithm substitution: target alg -->
     <div v-if="selectedAttack === 'alg-sub'" class="flex flex-col gap-1">
-      <label class="text-xs text-surface-400 uppercase tracking-wide"
+      <label class="text-caption text-fg-muted uppercase"
         >Target Algorithm</label
       >
       <Select

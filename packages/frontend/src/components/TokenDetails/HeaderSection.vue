@@ -2,27 +2,27 @@
   <div class="grid grid-cols-2 gap-3">
     <!-- Algorithm -->
     <div
-      class="bg-surface-800 border border-surface-700 rounded p-3 flex items-center justify-between"
+      class="bg-surface-raised border border-line-subtle rounded p-3 flex items-center justify-between"
     >
       <div class="flex items-center gap-2">
-        <i class="fas fa-shield-halved text-surface-400 text-sm"></i>
-        <span class="font-medium text-xs text-surface-300">Algorithm</span>
+        <i class="fas fa-shield-halved text-fg-muted text-caption"></i>
+        <span class="font-medium text-caption text-fg-default">Algorithm</span>
       </div>
-      <span class="text-xs font-mono font-semibold" :class="algClass">
+      <span class="text-caption font-mono font-bold" :class="algClass">
         {{ data.header?.alg ?? "-" }}
       </span>
     </div>
 
     <!-- Issuer -->
     <div
-      class="bg-surface-800 border border-surface-700 rounded p-3 flex items-center justify-between"
+      class="bg-surface-raised border border-line-subtle rounded p-3 flex items-center justify-between"
     >
       <div class="flex items-center gap-2">
-        <i class="fas fa-building text-surface-400 text-sm"></i>
-        <span class="font-medium text-xs text-surface-300">Issuer</span>
+        <i class="fas fa-building text-fg-muted text-caption"></i>
+        <span class="font-medium text-caption text-fg-default">Issuer</span>
       </div>
       <span
-        class="text-xs font-mono text-surface-200 truncate max-w-[140px]"
+        class="text-caption font-mono text-fg-default truncate max-w-35"
         :title="issuer"
       >
         {{ issuer }}
@@ -31,26 +31,26 @@
 
     <!-- Expiration -->
     <div
-      class="bg-surface-800 border border-surface-700 rounded p-3 flex items-center justify-between"
+      class="bg-surface-raised border border-line-subtle rounded p-3 flex items-center justify-between"
     >
       <div class="flex items-center gap-2">
-        <i class="fas fa-clock text-surface-400 text-sm"></i>
-        <span class="font-medium text-xs text-surface-300">Expiration</span>
+        <i class="fas fa-clock text-fg-muted text-caption"></i>
+        <span class="font-medium text-caption text-fg-default">Expiration</span>
       </div>
-      <span class="text-xs font-semibold" :class="expClass">
+      <span class="text-caption font-bold" :class="expClass">
         {{ expLabel }}
       </span>
     </div>
 
     <!-- Source -->
     <div
-      class="bg-surface-800 border border-surface-700 rounded p-3 flex items-center justify-between"
+      class="bg-surface-raised border border-line-subtle rounded p-3 flex items-center justify-between"
     >
       <div class="flex items-center gap-2">
-        <i class="fas fa-globe text-surface-400 text-sm"></i>
-        <span class="font-medium text-xs text-surface-300">Source</span>
+        <i class="fas fa-globe text-fg-muted text-caption"></i>
+        <span class="font-medium text-caption text-fg-default">Source</span>
       </div>
-      <span class="text-xs text-surface-200 capitalize">
+      <span class="text-caption text-fg-default capitalize">
         {{ data.source ?? "-" }}
       </span>
     </div>
@@ -62,34 +62,34 @@ import { computed } from "vue";
 
 import type { TokenDetailsData } from "@/composables/useTokenDetailsState";
 
-const props = defineProps<{ data: TokenDetailsData }>();
+const { data } = defineProps<{ data: TokenDetailsData }>();
 
 const algClass = computed(() => {
-  const alg = props.data.header?.alg ?? "";
-  if (alg === "none") return "text-danger-400";
-  if (alg.startsWith("HS")) return "text-info-300";
-  if (alg.startsWith("RS") || alg.startsWith("PS")) return "text-secondary-300";
-  if (alg.startsWith("ES")) return "text-success-300";
-  return "text-surface-200";
+  const alg = data.header?.alg ?? "";
+  if (alg === "none") return "text-fg-danger";
+  if (alg.startsWith("HS")) return "text-fg-info";
+  if (alg.startsWith("RS") || alg.startsWith("PS")) return "text-fg-secondary";
+  if (alg.startsWith("ES")) return "text-fg-success";
+  return "text-fg-default";
 });
 
 const issuer = computed(() => {
-  const v = props.data.issuer ?? props.data.payload?.iss;
+  const v = data.issuer ?? data.payload?.iss;
   return typeof v === "string" && v.length > 0 ? v : "-";
 });
 
 const expClass = computed(() => {
-  if (props.data.expStatus === "expired") return "text-danger-400";
-  if (props.data.expStatus === "not_yet_valid") return "text-secondary-400";
-  if (props.data.payload?.exp !== undefined) return "text-success-400";
-  return "text-surface-400";
+  if (data.expStatus === "expired") return "text-fg-danger";
+  if (data.expStatus === "not_yet_valid") return "text-fg-secondary";
+  if (data.payload?.exp !== undefined) return "text-fg-success";
+  return "text-fg-muted";
 });
 
 const expLabel = computed(() => {
-  if (props.data.timeLeft !== undefined && props.data.timeLeft.length > 0)
-    return props.data.timeLeft;
-  if (props.data.payload?.exp !== undefined)
-    return props.data.expStatus === "expired" ? "Expired" : "Valid";
+  if (data.timeLeft !== undefined && data.timeLeft.length > 0)
+    return data.timeLeft;
+  if (data.payload?.exp !== undefined)
+    return data.expStatus === "expired" ? "Expired" : "Valid";
   return "No expiration";
 });
 </script>

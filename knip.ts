@@ -4,11 +4,12 @@ const config: RawConfigurationOrFn = {
   workspaces: {
     ".": {
       entry: ["caido.config.ts", "eslint.config.mjs"],
+      ignoreDependencies: ["tailwindcss"],
     },
     "packages/frontend": {
       entry: ["src/index.ts"],
       project: ["src/**/*.{ts,tsx,vue}"],
-      ignoreDependencies: ["@fortawesome/fontawesome-free"],
+      ignoreDependencies: ["@caido/tokens"],
     },
     "packages/shared": {
       entry: ["src/index.ts"],

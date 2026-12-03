@@ -16,7 +16,7 @@ import { TokenDetails } from "@/components/TokenDetails";
 import { useFindings } from "@/composables/useFindings";
 import { useNavigation } from "@/composables/useNavigation";
 import { useTokenDetailsState } from "@/composables/useTokenDetailsState";
-import { type analyzeJWTSecurity } from "@/utils/jwt";
+import { type JWTAnalysis } from "@/utils/jwt";
 
 const { currentPage, setPage } = useNavigation();
 const { findings, loadFindings, removeFinding, clearAll, addOrUpdateFinding } =
@@ -133,7 +133,7 @@ function handleViewDetailsEditor(
   token: string,
   header: JWTHeader,
   payload: JWTPayload,
-  analysis: ReturnType<typeof analyzeJWTSecurity>,
+  analysis: JWTAnalysis,
 ): void {
   addOrFocusTab({
     token,
@@ -176,7 +176,7 @@ function handleViewDetailsEditor(
       <HelpAndDocs v-else-if="currentPage === 'Help & Docs'" />
       <div
         v-else
-        class="flex flex-1 items-center justify-center text-surface-500"
+        class="flex flex-1 items-center justify-center text-fg-subtle"
       >
         Unknown page
       </div>

@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
 import { useSDK } from "@/plugins/sdk";
 import { toBase64Url } from "@/utils/crypto";
-import { analyzeJWTSecurity, decodeJWT } from "@/utils/jwt";
+import { analyzeJWTSecurity, decodeJWT, type JWTAnalysis } from "@/utils/jwt";
 
 export type EditorTab = {
   id: string;
@@ -25,7 +25,7 @@ type ViewDetailsEmit = (
   token: string,
   header: JWTHeader,
   payload: JWTPayload,
-  analysis: ReturnType<typeof analyzeJWTSecurity>,
+  analysis: JWTAnalysis,
   navigate: boolean,
 ) => void;
 

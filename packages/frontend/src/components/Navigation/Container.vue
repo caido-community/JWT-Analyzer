@@ -6,7 +6,7 @@ import type { PageType } from "@/composables/useNavigation";
 
 defineOptions({ name: "NavigationContainer" });
 
-const props = defineProps<{
+const { currentPage } = defineProps<{
   currentPage: PageType;
 }>();
 
@@ -26,14 +26,14 @@ const items: { label: string; page: PageType; icon: string }[] = [
 <template>
   <MenuBar :model="items" class="h-12 gap-2">
     <template #start>
-      <div class="px-2 font-bold text-surface-200">JWT Analyzer</div>
+      <div class="px-2 font-bold text-fg-default">JWT Analyzer</div>
     </template>
     <template #item="{ item }">
       <Button
-        :severity="props.currentPage === item.page ? 'secondary' : 'contrast'"
-        :outlined="props.currentPage === item.page"
+        :severity="currentPage === item.page ? 'secondary' : 'contrast'"
+        :outlined="currentPage === item.page"
         size="small"
-        :text="props.currentPage !== item.page"
+        :text="currentPage !== item.page"
         @mousedown="emit('page-change', item.page)"
       >
         <i :class="item.icon" class="mr-2"></i>
