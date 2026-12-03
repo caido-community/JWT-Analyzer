@@ -578,7 +578,7 @@
       <div class="flex items-center justify-between mb-6">
         <div>
           <h2 class="text-title font-bold text-fg-default">JWT Analyzer</h2>
-          <p class="text-caption text-fg-muted">Version 2.0.0</p>
+          <p class="text-caption text-fg-muted">Version 2.1.0</p>
         </div>
         <a
           href="https://github.com/amrelsagaei/JWT-Analyzer"

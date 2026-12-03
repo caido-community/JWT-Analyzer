@@ -8,7 +8,7 @@ export default defineConfig({
   id,
   name: "JWT Analyzer",
   description: "Decodes and analyzes JWT tokens in requests and responses",
-  version: "2.0.0",
+  version: "2.1.0",
   author: {
     name: "Amr Elsagaei",
     email: "info@amrelsagaei.com",
