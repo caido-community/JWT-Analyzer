@@ -42,7 +42,7 @@ const isSectionActive = (sectionId: string) =>
     <Header />
     <div class="flex gap-1 h-full overflow-auto">
       <Card
-        class="h-full w-[200px]"
+        class="h-full w-50"
         :pt="{
           body: { class: 'h-full p-0 flex flex-col' },
           content: { class: 'h-full flex flex-col' },
@@ -54,12 +54,11 @@ const isSectionActive = (sectionId: string) =>
               <div
                 v-for="section in sections"
                 :key="section.id"
-                class="cursor-pointer py-2 px-3 rounded text-sm transition-colors"
+                class="cursor-pointer py-2 px-3 rounded text-caption transition-colors"
                 :class="{
-                  'bg-surface-700 font-medium text-white': isSectionActive(
-                    section.id,
-                  ),
-                  'text-surface-300 hover:bg-surface-800 hover:text-white':
+                  'bg-surface-selected font-medium text-fg-strong':
+                    isSectionActive(section.id),
+                  'text-fg-default hover:bg-surface-hover hover:text-fg-strong':
                     !isSectionActive(section.id),
                 }"
                 @click="scrollToSection(section.id)"

@@ -3,14 +3,14 @@
     v-model:visible="showSignDialog"
     header="Sign Token"
     modal
-    class="w-[34rem]"
+    class="w-136"
     :pt="dialogPt"
   >
     <div
-      class="flex items-center gap-3 p-3 rounded border border-surface-700 bg-surface-800/50"
+      class="flex items-center gap-3 p-3 rounded border border-line-subtle bg-surface-subtle"
     >
-      <i class="fas fa-circle-info text-info-400 text-sm"></i>
-      <p class="text-sm text-surface-300">
+      <i class="fas fa-circle-info text-fg-info text-caption"></i>
+      <p class="text-caption text-fg-default">
         Select a saved key or enter a temporary key below. The token will be
         re-signed with the chosen algorithm.
       </p>
@@ -19,16 +19,14 @@
     <!-- Use saved key toggle -->
     <div class="flex items-center gap-2">
       <ToggleSwitch v-model="useTempKey" />
-      <span class="text-sm text-surface-300"
+      <span class="text-caption text-fg-default"
         >Use temporary key (not saved)</span
       >
     </div>
 
     <!-- Saved key select -->
     <div v-if="!useTempKey" class="flex flex-col gap-1">
-      <label class="text-xs text-surface-400 uppercase tracking-wide"
-        >Saved Key</label
-      >
+      <label class="text-caption text-fg-muted uppercase">Saved Key</label>
       <Select
         v-model="selectedKeyIndex"
         :options="keyOptions"
@@ -46,9 +44,7 @@
     <!-- Temp key inputs -->
     <template v-else>
       <div class="flex flex-col gap-1">
-        <label class="text-xs text-surface-400 uppercase tracking-wide"
-          >Algorithm</label
-        >
+        <label class="text-caption text-fg-muted uppercase">Algorithm</label>
         <Select
           v-model="tempKeyAlgorithm"
           :options="SIGNING_ALG_OPTIONS"
@@ -58,7 +54,7 @@
         />
       </div>
       <div class="flex flex-col gap-1">
-        <label class="text-xs text-surface-400 uppercase tracking-wide">
+        <label class="text-caption text-fg-muted uppercase">
           {{
             tempKeyAlgorithm.startsWith("HS")
               ? "HMAC Secret"
@@ -73,7 +69,7 @@
               ? 'Enter secret...'
               : '-----BEGIN PRIVATE KEY-----'
           "
-          class="w-full font-mono text-xs"
+          class="w-full font-mono text-caption"
         />
       </div>
     </template>

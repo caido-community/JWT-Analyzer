@@ -1,59 +1,56 @@
 <template>
-  <div class="px-6 py-3 flex items-center gap-6 bg-surface-800/40">
-    <div class="flex items-center gap-x-5 gap-y-1 flex-1 flex-wrap text-xs">
+  <div class="px-6 py-3 flex items-center gap-6 bg-surface-subtle">
+    <div
+      class="flex items-center gap-x-5 gap-y-1 flex-1 flex-wrap text-caption"
+    >
       <span class="flex items-center gap-1">
-        <span
-          class="text-surface-500 uppercase tracking-wide text-[10px] font-medium"
+        <span class="text-fg-subtle uppercase text-caption font-medium"
           >Alg</span
         >
-        <span class="font-mono text-surface-100 font-semibold">
+        <span class="font-mono text-fg-strong font-bold">
           {{ finding.metadata?.header?.alg ?? "-" }}
         </span>
       </span>
-      <span class="text-surface-700">·</span>
+      <span class="text-fg-subtle">·</span>
       <span class="flex items-center gap-1">
-        <span
-          class="text-surface-500 uppercase tracking-wide text-[10px] font-medium"
+        <span class="text-fg-subtle uppercase text-caption font-medium"
           >Issuer</span
         >
-        <span class="text-surface-100">{{
+        <span class="text-fg-strong">{{
           finding.metadata?.issuer ?? "-"
         }}</span>
       </span>
-      <span class="text-surface-700">·</span>
+      <span class="text-fg-subtle">·</span>
       <span class="flex items-center gap-1">
-        <span
-          class="text-surface-500 uppercase tracking-wide text-[10px] font-medium"
+        <span class="text-fg-subtle uppercase text-caption font-medium"
           >Subject</span
         >
-        <span class="text-surface-100">{{
+        <span class="text-fg-strong">{{
           finding.metadata?.subject ?? "-"
         }}</span>
       </span>
-      <span class="text-surface-700">·</span>
+      <span class="text-fg-subtle">·</span>
       <span class="flex items-center gap-1">
-        <span
-          class="text-surface-500 uppercase tracking-wide text-[10px] font-medium"
+        <span class="text-fg-subtle uppercase text-caption font-medium"
           >Exp</span
         >
         <span
           :class="{
-            'text-red-400 font-medium':
+            'text-fg-danger font-medium':
               finding.metadata?.expStatus === 'expired',
-            'text-surface-100': finding.metadata?.expStatus !== 'expired',
+            'text-fg-strong': finding.metadata?.expStatus !== 'expired',
           }"
         >
           {{ finding.metadata?.timeLeft ?? "-" }}
         </span>
       </span>
       <template v-if="finding.metadata?.audience">
-        <span class="text-surface-700">·</span>
+        <span class="text-fg-subtle">·</span>
         <span class="flex items-center gap-1">
-          <span
-            class="text-surface-500 uppercase tracking-wide text-[10px] font-medium"
+          <span class="text-fg-subtle uppercase text-caption font-medium"
             >Aud</span
           >
-          <span class="text-surface-100">{{ finding.metadata.audience }}</span>
+          <span class="text-fg-strong">{{ finding.metadata.audience }}</span>
         </span>
       </template>
     </div>
@@ -90,7 +87,7 @@
 import type { Finding } from "jwt-analyzer-shared";
 import Button from "primevue/button";
 
-defineProps<{
+const { finding } = defineProps<{
   finding: Finding;
 }>();
 

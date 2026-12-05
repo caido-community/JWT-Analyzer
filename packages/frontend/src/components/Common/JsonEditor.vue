@@ -1,11 +1,13 @@
 <template>
   <div
     ref="editorRoot"
-    class="json-editor-root"
-    :class="[
-      hasError ? 'json-editor--error' : '',
-      readonly ? 'json-editor--readonly' : '',
-    ]"
+    class="overflow-hidden rounded border transition-colors"
+    :class="
+      hasError
+        ? 'border-line-danger'
+        : 'border-line-default focus-within:border-line-primary'
+    "
+    :style="{ height: minHeight }"
   />
 </template>
 
@@ -17,21 +19,18 @@ import { tags } from "@lezer/highlight";
 import { basicSetup, EditorView } from "codemirror";
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 
-const props = withDefaults(
-  defineProps<{
-    modelValue: string;
-    readonly?: boolean;
-    hasError?: boolean;
-    minHeight?: string;
-    maxHeight?: string;
-  }>(),
-  {
-    readonly: false,
-    hasError: false,
-    minHeight: "120px",
-    maxHeight: "400px",
-  },
-);
+const {
+  modelValue,
+  readonly = false,
+  hasError = false,
+  minHeight = "120px",
+} = defineProps<{
+  modelValue: string;
+  readonly?: boolean;
+  hasError?: boolean;
+  minHeight?: string;
+  maxHeight?: string;
+}>();
 
 const emit = defineEmits<{
   (e: "update:modelValue", value: string): void;
@@ -40,61 +39,72 @@ const emit = defineEmits<{
 const editorRoot = ref<HTMLElement | undefined>(undefined);
 let view: EditorView | undefined = undefined;
 
-const caidoTheme = EditorView.theme(
-  {
-    "&": {
-      fontSize: "12px",
-      fontFamily:
-        'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace',
-      backgroundColor: "transparent",
-    },
-    ".cm-scroller": {
-      overflow: "auto",
-    },
-    ".cm-content": {
-      padding: "8px 0",
-      caretColor: "hsl(var(--c-primary-400))",
-    },
-    ".cm-line": {
-      padding: "0 10px",
-    },
-    ".cm-cursor, .cm-dropCursor": {
-      borderLeftColor: "hsl(var(--c-primary-400))",
-    },
-    ".cm-selectionBackground, ::selection": {
-      backgroundColor: "hsl(var(--c-primary-700) / 0.4) !important",
-    },
-    "&.cm-focused .cm-selectionBackground": {
-      backgroundColor: "hsl(var(--c-primary-700) / 0.5) !important",
-    },
-    ".cm-gutters": {
-      display: "none",
-    },
-    ".cm-activeLine": {
-      backgroundColor: "hsl(var(--c-surface-800) / 0.6)",
-    },
-    "&.cm-focused": {
-      outline: "none",
-    },
-    ".cm-foldPlaceholder": {
-      backgroundColor: "hsl(var(--c-surface-700))",
-      border: "none",
-      color: "hsl(var(--c-surface-300))",
-      padding: "0 4px",
-    },
+const caidoTheme = EditorView.theme({
+  "&": {
+    height: "100%",
+    fontSize: "12px",
+    fontFamily:
+      'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace',
+    backgroundColor: "var(--color-surface-subtle)",
   },
-  { dark: true },
-);
+  ".cm-scroller": {
+    height: "100%",
+    overflow: "auto",
+    scrollbarWidth: "thin",
+    scrollbarColor: "var(--color-scrollbar-thumb) transparent",
+  },
+  ".cm-content": {
+    padding: "8px 0",
+    caretColor: "var(--color-fg-primary)",
+  },
+  ".cm-line": {
+    padding: "0 10px",
+  },
+  ".cm-cursor, .cm-dropCursor": {
+    borderLeftColor: "var(--color-fg-primary)",
+  },
+  ".cm-selectionBackground, ::selection": {
+    backgroundColor: "var(--color-surface-selection) !important",
+  },
+  "&.cm-focused .cm-selectionBackground": {
+    backgroundColor: "var(--color-surface-selection-focus) !important",
+  },
+  ".cm-gutters": {
+    display: "none",
+  },
+  ".cm-activeLine": {
+    backgroundColor: "var(--color-surface-hover)",
+  },
+  "&.cm-focused": {
+    outline: "none",
+  },
+  ".cm-foldPlaceholder": {
+    backgroundColor: "var(--color-surface-hover)",
+    border: "none",
+    color: "var(--color-fg-muted)",
+    padding: "0 4px",
+  },
+});
+
+const readonlyTheme = EditorView.theme({
+  ".cm-content": {
+    cursor: "default",
+  },
+});
 
 const jsonHighlight = syntaxHighlighting(
   HighlightStyle.define([
-    { tag: tags.propertyName, color: "#79c0ff" },
-    { tag: tags.string, color: "#a5d6a7" },
-    { tag: tags.number, color: "#f0883e" },
-    { tag: [tags.bool, tags.null], color: "#ff7b72" },
-    { tag: tags.punctuation, color: "#8b949e" },
-    { tag: tags.bracket, color: "#c9d1d9" },
-    { tag: tags.comment, color: "#6e7681", fontStyle: "italic" },
+    { tag: tags.propertyName, color: "var(--color-syntax-property)" },
+    { tag: tags.string, color: "var(--color-syntax-string)" },
+    { tag: tags.number, color: "var(--color-syntax-number)" },
+    { tag: [tags.bool, tags.null], color: "var(--color-syntax-boolean)" },
+    { tag: tags.punctuation, color: "var(--color-syntax-punctuation)" },
+    { tag: tags.bracket, color: "var(--color-fg-default)" },
+    {
+      tag: tags.comment,
+      color: "var(--color-syntax-comment)",
+      fontStyle: "italic",
+    },
   ]),
 );
 
@@ -109,7 +119,7 @@ function buildExtensions(): NonNullable<
     EditorView.lineWrapping,
   ];
 
-  if (!props.readonly) {
+  if (!readonly) {
     extensions.push(
       EditorView.updateListener.of((update) => {
         if (update.docChanged) {
@@ -121,6 +131,7 @@ function buildExtensions(): NonNullable<
     extensions.push(
       EditorState.readOnly.of(true),
       EditorView.editable.of(false),
+      readonlyTheme,
     );
   }
 
@@ -132,7 +143,7 @@ onMounted(() => {
 
   view = new EditorView({
     state: EditorState.create({
-      doc: props.modelValue,
+      doc: modelValue,
       extensions: buildExtensions(),
     }),
     parent: editorRoot.value,
@@ -140,7 +151,7 @@ onMounted(() => {
 });
 
 watch(
-  () => props.modelValue,
+  () => modelValue,
   (newVal) => {
     if (!view) return;
     const current = view.state.doc.toString();
@@ -157,51 +168,3 @@ onBeforeUnmount(() => {
   view = undefined;
 });
 </script>
-
-<style scoped>
-.json-editor-root {
-  border: 1px solid hsl(var(--c-surface-700));
-  border-radius: 6px;
-  overflow: hidden;
-  height: v-bind(minHeight);
-  background-color: hsl(var(--c-surface-900));
-  transition: border-color 0.15s;
-}
-
-.json-editor-root:focus-within {
-  border-color: hsl(var(--c-primary-500));
-}
-
-.json-editor--error {
-  border-color: hsl(var(--c-danger-500) / 0.5) !important;
-}
-
-.json-editor--readonly :deep(.cm-content) {
-  cursor: default;
-}
-
-.json-editor-root :deep(.cm-editor) {
-  height: 100%;
-}
-
-.json-editor-root :deep(.cm-scroller) {
-  height: 100%;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: hsl(var(--c-surface-600)) transparent;
-}
-
-.json-editor-root :deep(.cm-scroller)::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-.json-editor-root :deep(.cm-scroller)::-webkit-scrollbar-thumb {
-  background: hsl(var(--c-surface-600));
-  border-radius: 4px;
-}
-
-.json-editor-root :deep(.cm-scroller)::-webkit-scrollbar-track {
-  background: transparent;
-}
-</style>

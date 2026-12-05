@@ -1,15 +1,15 @@
 {
   "name": "jwt-analyzer-frontend",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "scripts": {
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@caido/primevue": "0.1.2",
-    "@fortawesome/fontawesome-free": "6.7.2",
+    "@caido/primevue": "0.5.1",
+    "@caido/tokens": "0.1.0",
     "primevue": "4.1.0",
-    "vue": "3.4.37"
+    "vue": "3.5.13"
   },
   "devDependencies": {
     "@caido/sdk-frontend": "0.53.0",
